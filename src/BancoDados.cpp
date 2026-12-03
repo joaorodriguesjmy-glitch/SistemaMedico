@@ -145,3 +145,12 @@ bool BancoDados::registrarPagamento(int prontuarioId) {
     executarSQL(sql);
     return true;
 }
+
+bool BancoDados::excluirPaciente(int pacienteId) {
+    std::string sqlProntuarios = "DELETE FROM prontuarios WHERE paciente_id = " + std::to_string(pacienteId) + ";";
+    std::string sqlPaciente = "DELETE FROM pacientes WHERE id = " + std::to_string(pacienteId) + ";";
+
+    executarSQL(sqlProntuarios);
+    executarSQL(sqlPaciente);
+    return true;
+}

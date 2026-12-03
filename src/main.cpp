@@ -29,14 +29,15 @@ int main() {
     std::cout << "\n[OK] Autenticado com sucesso!\n";
 
     int opcao = 0;
-    while (opcao != 6) {
+    while (opcao != 7) {
         std::cout << "\n--- MENU PRINCIPAL ---\n";
         std::cout << "1. Cadastrar Novo Paciente\n";
         std::cout << "2. Listar Pacientes\n";
         std::cout << "3. Adicionar Prontuario / Exame / Cobranca\n";
         std::cout << "4. Consultar Historico Clinico do Paciente\n";
         std::cout << "5. Confirmar Pagamento de Consulta\n";
-        std::cout << "6. Sair\n";
+        std::cout << "6. Excluir Paciente\n";
+        std::cout << "7. Sair\n";
         std::cout << "Escolha uma opcao: ";
         std::cin >> opcao;
         limparBuffer();
@@ -111,8 +112,26 @@ int main() {
                 std::cout << "Pagamento confirmado no sistema!\n";
             }
         }
+        else if (opcao == 6) {
+            int pacId;
+            char confirma;
+            std::cout << "Digite o ID do Paciente para excluir: ";
+            std::cin >> pacId;
+            limparBuffer();
+            std::cout << "Tem certeza? Isso tambem apagara os prontuarios desse paciente (s/n): ";
+            std::cin >> confirma;
+
+            if (confirma == 's' || confirma == 'S') {
+                if (db.excluirPaciente(pacId)) {
+                    std::cout << "Paciente removido do sistema.\n";
+                }
+            } else {
+                std::cout << "Exclusao cancelada.\n";
+            }
+        }
     }
 
     std::cout << "Encerrando sistema...\n";
     return 0;
 }
+
